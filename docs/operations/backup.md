@@ -3,6 +3,13 @@
 Trạng thái job và quyền thao tác tại [continue](continue.md). Đọc skill `repo-backup` trước push/restore/cleanup.
 Lịch sử các lô/cleanup/hash: [snapshot](../../archive/operations-20261116/before/docs/operations/backup.md).
 
+## Gỡ DVC — 26/11/2026
+
+- Repo không còn dùng DVC. Đã gỡ `.dvc/`, `.dvcignore` và 3 pointer `*.dvc` khỏi nhánh `main`. Pointer cũ còn trong lịch sử Git, xem commit `49b2d88`.
+- Storage riêng `NCKH/veremi_build/fl_veremi_bert/dvc-storage` không còn trên OneDrive. Dữ liệu BERT đã gộp vào `odixe06/experiment` (thư mục `bert/`). Ba pointer `artifacts/{baseline-pulls,t3-pulls,research-evidence-20261116}.dvc` có cùng hash ở `experiment/bert/artifacts/`.
+- `dvc pull` không còn khôi phục được dữ liệu. Khôi phục từ repo `experiment`: `cd bert && dvc pull artifacts/<tên>.dvc`, remote `NCKH/veremi_build/experiment/dvc-storage`.
+- Lý do: owner chỉ giữ DVC cho các dự án đang làm (`odixe06/experiment`, `experiment_10k_clients`). Các hướng dẫn DVC bên dưới chỉ còn giá trị lịch sử.
+
 ## Đích
 
 - Git `https://github.com/odixe06/fl_veremi_bert.git`, branch `main`.
